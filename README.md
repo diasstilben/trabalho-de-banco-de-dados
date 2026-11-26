@@ -1,59 +1,55 @@
-# 🏥 Sistema de Gestão Hospitalar & Seminário de Banco de Dados
+# 🗄️ Trabalhos de Banco de Dados
 
-Projeto prático e teórico desenvolvido para a disciplina de Banco de Dados. A avaliação do grupo é composta por duas entregas integradas:
-1. **Apresentação Teórica (PowerPoint):** Seminário sobre o tema "Estruturas de arquivos, indexação e hashing".
-2. **Aplicação Prática (CRUD Web):** Interface para interação direta com uma base de dados relacional, cumprindo o requisito de formulários com consultas (`SELECT`) e atualizações/inserções (`INSERT`).
+Repositório do grupo para organizar os trabalhos e as atividades semanais da disciplina de **Banco de Dados**.
 
 ## 🎓 Instituição
 **UERJ - IPRJ** (Universidade do Estado do Rio de Janeiro - Instituto Politécnico do Rio de Janeiro)
 
-## 👥 Integrantes do Grupo (G5)
-* **João Dias**
-* **João Pedro**
-* **Pablo**
+**Professor:** Dener
+
+## 👥 Integrantes do Grupo
+
+| Nome                       | Matrícula    |
+|----------------------------|--------------|
+| João Dias Stilben Teixeira | 202410068111 |
+| Eudes Vieira               | _a preencher_ |
+| Ítalo                      | _a preencher_ |
+| Geliel Galhardo            | _a preencher_ |
+
+> **Para os integrantes:** completem o nome e a matrícula de vocês na tabela acima.
+> Esse vai ser o primeiro commit de cada um no repositório.
 
 ---
 
-## 📊 Parte 1: Apresentação Teórica
+## 📁 Organização das Pastas
 
-O grupo é responsável pelo **Trabalho 4 - Estruturas de arquivos, indexação e hashing**. 
-A apresentação em PowerPoint cobre os fundamentos teóricos de como as bases de dados organizam e acedem à informação fisicamente nos discos (estruturas sequenciais, árvores B/B+, tabelas hash, etc.), servindo de base para a compreensão do funcionamento interno dos SGBDs. 
+Cada semana da disciplina tem a sua própria pasta, numerada com dois dígitos:
 
-*(Nota: O ficheiro `.pptx` com os slides da apresentação pode ser encontrado na raiz deste repositório).*
+```
+trabalho-de-banco-de-dados/
+├── semana-00/
+├── semana-01/
+├── semana-02/
+└── ...
+```
 
----
-
-## 💻 Parte 2: Aplicação Prática (Gestão Hospitalar)
-
-### 🚀 Tecnologias Utilizadas
-* **Back-end:** Python 3, Flask (Microframework)
-* **Front-end:** HTML5, CSS3
-* **Base de Dados:** MySQL (via XAMPP)
-* **Conector:** `mysql-connector-python`
-
-### 📋 Funcionalidades da Aplicação
-O sistema foi modularizado em abas para gerir todas as entidades da base de dados do hospital (`paciente`, `medico`, `plano_saude`, `especialidade`, `formacao`, `estado` e `consulta`). Para cada entidade, o sistema permite:
-- **Cadastro (INSERT):** Formulários para inserção de novos registos na base de dados.
-- **Consulta (SELECT):** Tabelas de listagem de registos, com suporte a formulários de pesquisa e filtros interativos por parâmetros específicos.
+- Tudo o que for de uma semana (scripts `.sql`, diagramas, slides, código, anotações) fica dentro da pasta daquela semana.
+- Cada pasta tem um `README.md` descrevendo o que foi pedido e o que foi entregue.
+- Para uma semana nova, criem a pasta seguindo o mesmo padrão (`semana-02`, `semana-03`, ...).
 
 ---
 
-## ⚙️ Como Executar o Projeto Localmente
+## 🤝 Como Contribuir
 
-Para testar a aplicação na tua máquina, segue os passos abaixo:
-
-### 1. Pré-requisitos
-* Ter o **Python 3** instalado.
-* Ter o **XAMPP** (ou outro servidor MySQL) instalado e a correr.
-* Ter o gestor de pacotes `pip` instalado.
-
-### 2. Configurar a Base de Dados
-1. Abre o XAMPP Control Panel e inicia os serviços **Apache** e **MySQL**.
-2. Acede ao phpMyAdmin através do navegador: `http://localhost/phpmyadmin`
-3. Acede ao separador **SQL**, copia todo o conteúdo do ficheiro `Hospital.sql` presente neste repositório e executa-o. 
-4. Este ficheiro irá criar automaticamente a base de dados `HOSPITAL` e todas as tabelas e relações necessárias.
-
-### 3. Instalar as Dependências
-Abre o terminal na pasta raiz do projeto e executa o seguinte comando para instalar as bibliotecas necessárias:
-```bash
-pip install Flask mysql-connector-python
+1. Clone o repositório:
+   ```bash
+   git clone <url-do-repositorio>
+   ```
+2. Faça as alterações na pasta da semana correspondente.
+3. Faça o commit com uma mensagem clara sobre o que foi feito:
+   ```bash
+   git add .
+   git commit -m "semana-01: adiciona script de criação das tabelas"
+   git push
+   ```
+4. Antes de começar a trabalhar, sempre puxe as alterações mais recentes com `git pull`.
