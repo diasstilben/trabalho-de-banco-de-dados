@@ -1,13 +1,13 @@
-# 🗄️ Trabalhos de Banco de Dados
+# Trabalhos de Banco de Dados
 
 Repositório do grupo para organizar os trabalhos e as atividades semanais da disciplina de **Banco de Dados**.
 
-## 🎓 Instituição
+## Instituição
 **UERJ - IPRJ** (Universidade do Estado do Rio de Janeiro - Instituto Politécnico do Rio de Janeiro)
 
 **Professor:** Dener
 
-## 👥 Integrantes do Grupo
+## Integrantes do Grupo
 
 | Nome                       | Matrícula    |
 |----------------------------|--------------|
@@ -21,17 +21,14 @@ Repositório do grupo para organizar os trabalhos e as atividades semanais da di
 
 ---
 
-## 📁 Organização das Pastas
+## Organização das Pastas
 
 Cada semana da disciplina tem a sua própria pasta, numerada com dois dígitos:
 
 ```
 trabalho-de-banco-de-dados/
 ├── semana-00/
-├── semana-01/
-├── semana-02/
-└── ...
-```
+├── C-Car/ 
 
 - Tudo o que for de uma semana (scripts `.sql`, diagramas, slides, código, anotações) fica dentro da pasta daquela semana.
 - Cada pasta tem um `README.md` descrevendo o que foi pedido e o que foi entregue.
@@ -39,7 +36,7 @@ trabalho-de-banco-de-dados/
 
 ---
 
-## 🤝 Como Contribuir
+## Como Contribuir
 
 1. Clone o repositório:
    ```bash
