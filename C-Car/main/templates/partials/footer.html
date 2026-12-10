@@ -1,0 +1,24 @@
+<footer class="rodape" id="rodape">
+  <div class="rodape__miolo">
+    <div class="rodape__marca">
+      <span class="marca__nome">CCAR</span>
+      <p>Agência de carros de luxo. Projeto acadêmico de Banco de Dados, UERJ-IPRJ.</p>
+    </div>
+    <p class="rodape__aviso">Modelos, preços e condições desta página são ilustrativos e não representam ofertas reais.</p>
+  </div>
+
+  {% if creditos %}
+  <details class="creditos">
+    <summary>Créditos das fotos</summary>
+    <ul>
+      {% for c in creditos %}
+      <li>
+        <a href="{{ c.source }}" target="_blank" rel="noopener">{{ c.title }}</a>,
+        {{ c.author }},
+        <a href="{{ c.licenseUrl }}" target="_blank" rel="noopener">{{ c.license }}</a>
+      </li>
+      {% endfor %}
+    </ul>
+  </details>
+  {% endif %}
+</footer>

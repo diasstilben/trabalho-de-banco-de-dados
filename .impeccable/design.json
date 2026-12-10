@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-09T00:00:00Z",
+  "title": "Design System: CCAR",
+  "extensions": {
+    "colorMeta": {
+      "fundo": { "role": "neutral", "displayName": "Preto de Showroom", "canonical": "#0a0b0d", "tonalRamp": ["#050607", "#0a0b0d", "#111318", "#171a21", "#2a2f3a", "#5b6270", "#a9afb9", "#f3f4f6"] },
+      "painel": { "role": "neutral", "displayName": "Painel Grafite", "canonical": "#111318", "tonalRamp": ["#050607", "#0a0b0d", "#111318", "#171a21", "#2a2f3a", "#5b6270", "#a9afb9", "#f3f4f6"] },
+      "painel-2": { "role": "neutral", "displayName": "Painel Elevado", "canonical": "#171a21", "tonalRamp": ["#050607", "#0a0b0d", "#111318", "#171a21", "#2a2f3a", "#5b6270", "#a9afb9", "#f3f4f6"] },
+      "linha": { "role": "neutral", "displayName": "Hairline", "canonical": "rgb(255 255 255 / 0.11)", "tonalRamp": [] },
+      "texto": { "role": "neutral", "displayName": "Branco Frio", "canonical": "#f3f4f6", "tonalRamp": ["#171a21", "#2a2f3a", "#5b6270", "#a9afb9", "#c9cdd4", "#dcdfe4", "#eceef1", "#f3f4f6"] },
+      "apagado": { "role": "neutral", "displayName": "Cinza Frio", "canonical": "#a9afb9", "tonalRamp": ["#171a21", "#2a2f3a", "#4a505c", "#767d8a", "#a9afb9", "#c9cdd4", "#dcdfe4", "#f3f4f6"] },
+      "azul-acao": { "role": "primary", "displayName": "Azul de Ação", "canonical": "#1d63e0", "tonalRamp": ["#0b1f45", "#103070", "#1651bd", "#1d63e0", "#4a82ea", "#5b93f5", "#9dbff9", "#dbe7fd"] },
+      "azul-acao-escuro": { "role": "primary", "displayName": "Azul de Ação Profundo", "canonical": "#1651bd", "tonalRamp": ["#0b1f45", "#103070", "#1651bd", "#1d63e0", "#4a82ea", "#5b93f5", "#9dbff9", "#dbe7fd"] },
+      "azul-claro": { "role": "primary", "displayName": "Azul de Foco", "canonical": "#5b93f5", "tonalRamp": ["#0b1f45", "#103070", "#1651bd", "#1d63e0", "#4a82ea", "#5b93f5", "#9dbff9", "#dbe7fd"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Título do hero: caixa alta, largura 108%, peso 300 com última linha em 500." },
+      "headline": { "displayName": "Headline", "purpose": "Títulos de seção em caixa alta, peso 400." },
+      "title": { "displayName": "Title", "purpose": "Nome do carro no cartão, caixa alta, peso 500." },
+      "body": { "displayName": "Body", "purpose": "Texto corrido e apoio, cinza frio." },
+      "label": { "displayName": "Label", "purpose": "Texto do botão, peso 600." }
+    },
+    "shadows": [],
+    "motion": [
+      { "name": "ease", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Easing único para hover, entrada do hero, menu e carrossel." },
+      { "name": "subir", "value": "1s, translateY(1.5rem) para 0 com fade, escalonado 0.1s a 0.5s", "purpose": "Entrada do título, apoio e ações do hero." },
+      { "name": "assentar", "value": "2.2s, scale(1.07) para 1", "purpose": "Foto do hero assentando ao carregar." },
+      { "name": "zoom-foto", "value": "0.9s, scale(1.05)", "purpose": "Hover da foto no cartão de carro." }
+    ],
+    "breakpoints": [
+      { "name": "mobile", "value": "639px" },
+      { "name": "menu", "value": "899px" },
+      { "name": "tablet", "value": "1099px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botão primário",
+      "kind": "button",
+      "refersTo": "botao",
+      "description": "Única ação de preenchimento, em azul de ação.",
+      "html": "<a class=\"ds-botao\" href=\"#\">Ver modelos</a>",
+      "css": ".ds-botao { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: 0 2rem; background: #1d63e0; color: #fff; font-family: Archivo, 'Helvetica Neue', Arial, sans-serif; font-weight: 600; font-size: 0.9375rem; letter-spacing: 0.01em; border-radius: 2px; text-decoration: none; transition: background 0.25s cubic-bezier(0.16, 1, 0.3, 1), transform 0.25s cubic-bezier(0.16, 1, 0.3, 1); } .ds-botao:hover { background: #1651bd; } .ds-botao:active { transform: translateY(1px); } .ds-botao:focus-visible { outline: 2px solid #5b93f5; outline-offset: 3px; border-radius: 2px; }"
+    },
+    {
+      "name": "Link de seta",
+      "kind": "custom",
+      "refersTo": "link-seta",
+      "description": "Ação secundária em texto com seta SVG que desliza no hover.",
+      "html": "<a class=\"ds-link-seta\" href=\"#\">Falar com um vendedor <svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><path d=\"M4 12h16M14 6l6 6-6 6\"/></svg></a>",
+      "css": ".ds-link-seta { display: inline-flex; align-items: center; gap: 0.625rem; padding: 0.5rem 0; color: #f3f4f6; font-family: Archivo, 'Helvetica Neue', Arial, sans-serif; font-weight: 500; font-size: 0.9375rem; text-decoration: none; } .ds-link-seta svg { transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1); } .ds-link-seta:hover svg { transform: translateX(4px); } .ds-link-seta:focus-visible { outline: 2px solid #5b93f5; outline-offset: 3px; border-radius: 2px; }"
+    },
+    {
+      "name": "Cartão de carro",
+      "kind": "card",
+      "refersTo": "carro",
+      "description": "Painel de hairline com foto 16:10, nome em caixa alta e preço a partir de.",
+      "html": "<article class=\"ds-carro\"><div class=\"ds-carro-foto\"></div><div class=\"ds-carro-info\"><h3 class=\"ds-carro-nome\">Marca Modelo</h3><p class=\"ds-carro-preco\">A partir de <strong>R$ 000.000</strong></p></div></article>",
+      "css": ".ds-carro { width: 16rem; background: #111318; border: 1px solid rgb(255 255 255 / 0.11); border-radius: 4px; overflow: hidden; font-family: Archivo, 'Helvetica Neue', Arial, sans-serif; color: #f3f4f6; } .ds-carro-foto { aspect-ratio: 16 / 10; background: #171a21; } .ds-carro-info { padding: 1rem 1.125rem 1.125rem; } .ds-carro-nome { margin: 0; font-size: 1.0625rem; font-weight: 500; font-stretch: 105%; text-transform: uppercase; letter-spacing: 0.02em; } .ds-carro-preco { margin: 0.5rem 0 0; font-size: 0.8125rem; color: #a9afb9; font-variant-numeric: tabular-nums; } .ds-carro-preco strong { color: #f3f4f6; font-weight: 600; }"
+    },
+    {
+      "name": "Faixa de serviços",
+      "kind": "custom",
+      "refersTo": "servicos",
+      "description": "Caixa de hairline com células divididas por linhas verticais, ícone azul de foco.",
+      "html": "<ul class=\"ds-servicos\"><li class=\"ds-servico\"><span class=\"ds-servico-icone\"></span><div><h3>Financiamento</h3><p>Condições sob medida.</p></div></li><li class=\"ds-servico\"><span class=\"ds-servico-icone\"></span><div><h3>Test drive</h3><p>Agende com um consultor.</p></div></li></ul>",
+      "css": ".ds-servicos { display: grid; grid-template-columns: repeat(2, 1fr); margin: 0; padding: 0; list-style: none; border: 1px solid rgb(255 255 255 / 0.11); border-radius: 4px; font-family: Archivo, 'Helvetica Neue', Arial, sans-serif; color: #f3f4f6; } .ds-servico { display: flex; gap: 1.125rem; padding: 1.75rem 1.5rem; } .ds-servico + .ds-servico { border-left: 1px solid rgb(255 255 255 / 0.11); } .ds-servico-icone { width: 2rem; height: 2rem; flex: none; border: 2px solid #5b93f5; border-radius: 50%; } .ds-servico h3 { margin: 0; font-size: 0.9375rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; } .ds-servico p { margin: 0.375rem 0 0; font-size: 0.875rem; color: #a9afb9; }"
+    },
+    {
+      "name": "Bloco de contato",
+      "kind": "custom",
+      "refersTo": "contato",
+      "description": "Painel grafite com título, texto de apoio e botão primário em linha.",
+      "html": "<div class=\"ds-contato\"><div><h2>Fale com um vendedor.</h2><p>Um consultor retorna com condições e prazo.</p></div><a class=\"ds-contato-botao\" href=\"#\">Enviar mensagem</a></div>",
+      "css": ".ds-contato { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem 3rem; padding: 2rem 1.5rem; background: #111318; border: 1px solid rgb(255 255 255 / 0.11); border-radius: 4px; font-family: Archivo, 'Helvetica Neue', Arial, sans-serif; color: #f3f4f6; } .ds-contato h2 { margin: 0; font-size: 1.5rem; font-weight: 400; font-stretch: 108%; text-transform: uppercase; letter-spacing: 0.02em; } .ds-contato p { margin: 0.5rem 0 0; color: #a9afb9; font-size: 0.9375rem; } .ds-contato-botao { display: inline-flex; align-items: center; min-height: 3rem; padding: 0 2rem; background: #1d63e0; color: #fff; font-weight: 600; font-size: 0.9375rem; border-radius: 2px; text-decoration: none; } .ds-contato-botao:hover { background: #1651bd; } .ds-contato-botao:focus-visible { outline: 2px solid #5b93f5; outline-offset: 3px; }"
+    },
+    {
+      "name": "Topo",
+      "kind": "nav",
+      "refersTo": "topo",
+      "description": "Barra preta de 72px com marca, links com sublinhado crescente e área da equipe à direita.",
+      "html": "<header class=\"ds-topo\"><span class=\"ds-marca\">CCAR</span><nav class=\"ds-nav\"><a href=\"#\">Modelos</a><a href=\"#\">Serviços</a><a href=\"#\">Atendimento</a><a class=\"ds-equipe\" href=\"#\">Área da equipe</a></nav></header>",
+      "css": ".ds-topo { display: flex; align-items: center; gap: 2.5rem; height: 4.5rem; padding: 0 1.5rem; background: #0a0b0d; border-bottom: 1px solid rgb(255 255 255 / 0.11); font-family: Archivo, 'Helvetica Neue', Arial, sans-serif; color: #f3f4f6; } .ds-marca { font-weight: 700; font-stretch: 118%; letter-spacing: 0.22em; font-size: 1.125rem; } .ds-nav { display: flex; align-items: center; gap: 2rem; flex: 1; font-size: 0.9375rem; } .ds-nav a { position: relative; padding: 0.5rem 0; color: #f3f4f6; text-decoration: none; } .ds-nav a:not(.ds-equipe)::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0.1rem; height: 1px; background: #f3f4f6; transform: scaleX(0); transform-origin: left; transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1); } .ds-nav a:hover::after { transform: scaleX(1); } .ds-nav .ds-equipe { margin-left: auto; color: #a9afb9; } .ds-nav .ds-equipe:hover { color: #f3f4f6; } .ds-nav a:focus-visible { outline: 2px solid #5b93f5; outline-offset: 3px; border-radius: 2px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "O Showroom à Noite",
+    "overview": "A interface some em preto azulado e deixa o carro sob a luz. Fotografias grandes, painéis quase invisíveis separados por linhas finas, tipografia larga em caixa alta e um único azul reservado para a ação. Nada compete com o produto: sem sombras, sem ornamento, sem cor de decoração.\n\nA densidade é calma e editorial: uma coluna de até 1360px, seções com muito ar vertical, a linha de modelos em cinco colunas sobre painéis de hairline. O tom é de montadora premium, contido e confiante, não de classificado.",
+    "keyCharacteristics": [
+      "Tema escuro único (`color-scheme: dark`), fundo #0a0b0d.",
+      "Profundidade só por tom de painel e hairline branca a 11%; nenhuma sombra.",
+      "Archivo variável, caixa alta nos títulos, largura estendida (font-stretch 105 a 118%).",
+      "Um azul de ação; o azul claro só marca foco e ícones.",
+      "Fotos de carro em sangria ou em painel 16:10, nunca em molduras decorativas."
+    ],
+    "rules": [
+      { "name": "The One Blue Rule", "body": "O azul de ação é a única cor cromática de preenchimento. Um botão azul por região; links são texto, não azul.", "section": "colors" },
+      { "name": "The Cold Neutral Rule", "body": "Todo cinza tem matiz azulado frio; nenhum cinza neutro puro ou bege entra no sistema.", "section": "colors" },
+      { "name": "The Wide Caps Rule", "body": "Títulos são caixa alta com largura estendida e peso leve a regular; negrito pesado fica restrito à marca e a rótulos curtos.", "section": "typography" },
+      { "name": "The Tabular Price Rule", "body": "Preços usam números tabulares e o valor em peso 600 em branco, o resto em cinza.", "section": "typography" },
+      { "name": "The No-Shadow Rule", "body": "Superfícies são planas em repouso e em hover. O estado muda por cor, linha sublinhada ou zoom da foto (scale 1.05 em 0.9s), nunca por elevação.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do manter o fundo em #0a0b0d e usar #111318 só para painéis que precisam se separar.",
+      "Do separar com hairline rgb(255 255 255 / 0.11), 1px.",
+      "Do reservar #1d63e0 para a ação principal, uma por região.",
+      "Do usar Archivo em caixa alta com largura estendida nos títulos e peso 300 a 500.",
+      "Do dar à foto do carro o maior espaço de cada bloco.",
+      "Do usar o easing cubic-bezier(0.16, 1, 0.3, 1) e respeitar prefers-reduced-motion.",
+      "Do usar ícones SVG em sprite, com aria-hidden."
+    ],
+    "donts": [
+      "Don't adicionar sombras; profundidade é tom e hairline.",
+      "Don't usar um segundo matiz de destaque nem azul em links de texto.",
+      "Don't centralizar o hero sobre gradiente nem usar cartões de ícone como estrutura da página.",
+      "Don't usar cantos arredondados grandes; o teto é 4px nos painéis.",
+      "Don't usar o logotipo, nome ou foto da marca de referência.",
+      "Don't usar cinza neutro puro; os cinzas são frios."
+    ]
+  }
+}

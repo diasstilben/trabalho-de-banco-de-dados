@@ -1,0 +1,22 @@
+{% load static %}<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0b0d">
+  <title>{% block title %}CCAR | Carros de luxo{% endblock %}</title>
+  <meta name="description" content="{% block description %}CCAR, agência de carros de luxo: esportivos, sedãs e utilitários de alto desempenho com atendimento personalizado.{% endblock %}">
+  <link rel="preload" href="{% static 'fonts/archivo-latin.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{% static 'css/ccar.css' %}">
+</head>
+<body>
+  {% include 'partials/icons.html' %}
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  {% include 'partials/header.html' %}
+  <main id="conteudo">
+    {% block content %}{% endblock %}
+  </main>
+  {% include 'partials/footer.html' %}
+  <script src="{% static 'js/ccar.js' %}" defer></script>
+</body>
+</html>

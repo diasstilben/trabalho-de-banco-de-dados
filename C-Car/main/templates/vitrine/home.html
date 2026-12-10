@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="hero" aria-labelledby="hero-titulo">
+  <img class="hero__foto" src="{% static 'img/hero.jpg' %}" width="1920" height="1280"
+       alt="Porsche Taycan branco em um palco escuro com luz azul" fetchpriority="high">
+  <div class="hero__miolo">
+    <div class="hero__texto">
+      <h1 id="hero-titulo" class="hero__titulo">
+        <span>Dirija o</span>
+        <span>extraordinário.</span>
+      </h1>
+      <p class="hero__apoio">Esportivos, sedãs e utilitários de alto desempenho, com atendimento personalizado do primeiro contato à entrega.</p>
+      <div class="hero__acoes">
+        <a class="botao" href="#linha">Ver modelos</a>
+        <a class="link-seta" href="#contato">
+          Falar com um vendedor
+          <svg class="icone" aria-hidden="true"><use href="#i-seta"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="linha" id="linha" aria-labelledby="linha-titulo">
+  <div class="secao__cabeca">
+    <h2 id="linha-titulo" class="secao__titulo">Conheça a linha.</h2>
+    <p class="secao__nota">Modelos e valores de demonstração</p>
+  </div>
+
+  <ul class="carros">
+    {% for carro in carros %}
+    <li class="carro">
+      <article>
+        <div class="carro__foto">
+          <img src="{% static carro.imagem %}" alt="{{ carro.alt }}" width="1100" height="688" loading="lazy">
+        </div>
+        <div class="carro__info">
+          <h3 class="carro__nome">{{ carro.marca }} {{ carro.nome }}</h3>
+          <p class="carro__preco">A partir de <strong>{{ carro.preco }}</strong></p>
+          <a class="link-seta link-seta--pequeno" href="#contato" aria-label="Tenho interesse no {{ carro.marca }} {{ carro.nome }}">
+            Tenho interesse
+            <svg class="icone" aria-hidden="true"><use href="#i-seta"/></svg>
+          </a>
+        </div>
+      </article>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section class="servicos" id="atendimento" aria-label="Serviços da CCAR">
+  <ul class="servicos__lista">
+    {% for s in servicos %}
+    <li class="servico">
+      <svg class="servico__icone" aria-hidden="true"><use href="#{{ s.icone }}"/></svg>
+      <div>
+        <h3 class="servico__titulo">{{ s.titulo }}</h3>
+        <p class="servico__texto">{{ s.texto }}</p>
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section class="contato" id="contato" aria-labelledby="contato-titulo">
+  <div class="contato__miolo">
+    <div>
+      <h2 id="contato-titulo" class="secao__titulo">Fale com um vendedor.</h2>
+      <p class="contato__texto">Conte qual modelo lhe interessa e um consultor retorna com condições, prazo e test drive. Canal de demonstração: o formulário real virá com o painel interno.</p>
+    </div>
+    <a class="botao" href="mailto:contato@ccar.example?subject=Tenho%20interesse%20em%20um%20modelo%20CCAR">Enviar mensagem</a>
+  </div>
+</section>
+{% endblock %}
