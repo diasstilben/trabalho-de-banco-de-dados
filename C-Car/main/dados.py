@@ -1,7 +1,6 @@
 """Dados de demonstração da vitrine.
 
-Os veículos ainda não vêm do banco: os models de `veiculos` não existem.
-Quando existirem, a view `home` deve trocar CARROS por uma consulta ao ORM.
+Os veículos ainda não vêm do banco: as tabelas ainda não existem.
 Os preços são ILUSTRATIVOS, não representam ofertas reais.
 """
 

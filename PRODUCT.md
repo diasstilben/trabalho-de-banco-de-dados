@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-Django 6 (templates + arquivos estáticos CSS/JS puros, sem framework de front-end), projeto em `C-Car/main`, apps `funcionarios`, `clientes`, `veiculos`, `vendas`.
+Flask (templates Jinja2 + arquivos estáticos CSS/JS puros, sem framework de front-end), projeto em `C-Car/main`, banco SQLite com SQL escrito à mão.
 
 ## Users
 

@@ -1,4 +1,4 @@
-{% load static %}<!doctype html>
+<!doctype html>
 <html lang="pt-br">
 <head>
   <meta charset="utf-8">
@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#0a0b0d">
   <title>{% block title %}CCAR | Carros de luxo{% endblock %}</title>
   <meta name="description" content="{% block description %}CCAR, agência de carros de luxo: esportivos, sedãs e utilitários de alto desempenho com atendimento personalizado.{% endblock %}">
-  <link rel="preload" href="{% static 'fonts/archivo-latin.woff2' %}" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="{% static 'css/ccar.css' %}">
+  <link rel="preload" href="{{ url_for('static', filename='fonts/archivo-latin.woff2') }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/ccar.css') }}">
 </head>
 <body>
   {% include 'partials/icons.html' %}
@@ -17,6 +17,6 @@
     {% block content %}{% endblock %}
   </main>
   {% include 'partials/footer.html' %}
-  <script src="{% static 'js/ccar.js' %}" defer></script>
+  <script src="{{ url_for('static', filename='js/ccar.js') }}" defer></script>
 </body>
 </html>

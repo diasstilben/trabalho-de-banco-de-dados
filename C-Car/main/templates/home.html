@@ -1,9 +1,8 @@
-{% extends 'base.html' %}
-{% load static %}
+{% extends "base.html" %}
 
 {% block content %}
 <section class="hero" aria-labelledby="hero-titulo">
-  <img class="hero__foto" src="{% static 'img/hero.jpg' %}" width="1920" height="1280"
+  <img class="hero__foto" src="{{ url_for('static', filename='img/hero.jpg') }}" width="1920" height="1280"
        alt="Porsche Taycan branco em um palco escuro com luz azul" fetchpriority="high">
   <div class="hero__miolo">
     <div class="hero__texto">
@@ -34,7 +33,7 @@
     <li class="carro">
       <article>
         <div class="carro__foto">
-          <img src="{% static carro.imagem %}" alt="{{ carro.alt }}" width="1100" height="688" loading="lazy">
+          <img src="{{ url_for('static', filename=carro.imagem) }}" alt="{{ carro.alt }}" width="1100" height="688" loading="lazy">
         </div>
         <div class="carro__info">
           <h3 class="carro__nome">{{ carro.marca }} {{ carro.nome }}</h3>

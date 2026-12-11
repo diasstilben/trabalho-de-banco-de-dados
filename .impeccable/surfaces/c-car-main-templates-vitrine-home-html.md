@@ -1,13 +1,13 @@
 ---
 version: 1
 slug: "c-car-main-templates-vitrine-home-html"
-primary_target: "C-Car/main/templates/vitrine/home.html"
+primary_target: "C-Car/main/templates/home.html"
 related_targets: []
 ---
 
 # Home da vitrine CCAR
 
-Mode: Persuade. Visitante: comprador de carro de luxo, no desktop ou celular, decidindo se a CCAR é a agência para contatar. Ação: ver modelos / falar com um vendedor. Conteúdo: 5 modelos com fotos livres (Wikimedia Commons, creditadas), preços ilustrativos rotulados. Restrições: Django templates, CSS/JS puros, sem logo/foto/nome da marca da referência (C-Car/referencias/image.png). Visual pinado pelo usuário via essa imagem: tema escuro, hero com carro, faixa de modelos, faixa de serviços.
+Mode: Persuade. Visitante: comprador de carro de luxo, no desktop ou celular, decidindo se a CCAR é a agência para contatar. Ação: ver modelos / falar com um vendedor. Conteúdo: 5 modelos com fotos livres (Wikimedia Commons, creditadas), preços ilustrativos rotulados. Restrições: templates Flask (Jinja2), CSS/JS puros, sem logo/foto/nome da marca da referência (C-Car/referencias/image.png). Visual pinado pelo usuário via essa imagem: tema escuro, hero com carro, faixa de modelos, faixa de serviços.
 
 ## Direction contract
 

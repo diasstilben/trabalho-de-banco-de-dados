@@ -1,6 +1,6 @@
 # CCAR — Agência de Carros de Luxo
 
-Projeto em **Django** (Python 3.12).
+Projeto em **Flask** (Python 3.12) com banco **SQLite**.
 
 ## Estrutura
 
@@ -8,17 +8,15 @@ Projeto em **Django** (Python 3.12).
 C-Car/
 ├── .venv/              # ambiente virtual (não vai pro git)
 ├── requirements.txt
-├── referencias/
+├── referencias/        # imagem de referência do layout
 └── main/
-    ├── manage.py
-    ├── config/         # settings, urls
-    ├── vitrine/        # app da página pública (front-end)
-    ├── templates/      # HTML
+    ├── app.py          # o site: rotas (hoje só a home)
+    ├── dados.py        # dados de demonstração da vitrine
+    ├── templates/      # HTML (Jinja2)
     └── static/         # CSS, JS, fontes, imagens
 ```
 
-Os apps do banco (clientes, vendas etc.) serão criados pelo grupo com
-`python manage.py startapp <nome>` e adicionados em `INSTALLED_APPS`.
+O banco de dados (scripts SQL) será adicionado pelo grupo depois da modelagem.
 
 ## Como rodar
 
@@ -29,14 +27,7 @@ python -m venv .venv
 pip install -r requirements.txt
 
 cd main
-copy .env.example .env          # Linux/Mac: cp .env.example .env
-python manage.py migrate
-python manage.py createsuperuser
-python manage.py runserver
+python app.py
 ```
 
-Acesse http://127.0.0.1:8000/admin/
-
-## Banco de dados
-
-Por padrão usa **SQLite** (`db.sqlite3`, não versionado). Para trocar de banco, edite `DATABASES` em `main/config/settings.py`.
+Acesse http://127.0.0.1:5000/  (o servidor reinicia sozinho ao salvar um arquivo)
