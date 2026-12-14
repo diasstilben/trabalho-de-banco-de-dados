@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-font",
+        "value": "playfair display",
+        "createdAt": "2026-12-14T17:53:47.826Z",
+        "reason": "Agent decision: serif chosen for the redesign after the user asked for a front end like tcar.com.br; DESIGN.md still describes the previous look"
+      }
+    ]
+  }
+}

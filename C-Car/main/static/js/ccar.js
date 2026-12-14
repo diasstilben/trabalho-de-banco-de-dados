@@ -14,6 +14,22 @@
   aoRolar();
   window.addEventListener('scroll', aoRolar, { passive: true });
 
+  // Seções aparecem conforme a página rola.
+  if ('IntersectionObserver' in window) {
+    var observador = new IntersectionObserver(function (itens) {
+      itens.forEach(function (item) {
+        if (item.isIntersecting) {
+          item.target.classList.add('visivel');
+          observador.unobserve(item.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('main > section:not(.hero)').forEach(function (secao) {
+      secao.classList.add('revelar');
+      observador.observe(secao);
+    });
+  }
+
   // Menu do celular.
   function definirMenu(aberto) {
     nav.classList.toggle('aberto', aberto);

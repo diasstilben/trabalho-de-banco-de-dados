@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}{{ carro.marca }} {{ carro.nome }} | CCAR{% endblock %}
+{% block content %}
+<section class="destaque">
+  <div class="destaque__foto">
+    <img src="{{ url_for('static', filename=carro.imagem) }}" alt="{{ carro.alt }}" width="1100" height="688">
+  </div>
+  <div class="destaque__info">
+    <h1 class="titulo">{{ carro.marca }} {{ carro.nome }}</h1>
+    <dl class="ficha">
+      <div><dt>Categoria</dt><dd>{{ carro.categoria }}</dd></div>
+    </dl>
+    <p class="preco">A partir de <strong>{{ carro.preco }}</strong></p>
+    <div class="destaque__acoes">
+      <a class="botao" href="{{ url_for('contato', carro=carro.marca ~ ' ' ~ carro.nome) }}">Tenho interesse</a>
+      <a class="botao botao--linha" href="{{ url_for('estoque') }}">Voltar ao estoque</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

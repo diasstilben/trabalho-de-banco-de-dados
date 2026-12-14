@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Contato | CCAR{% endblock %}
+{% block content %}
+<section class="pagina-topo">
+  <h1 class="titulo">Fale conosco</h1>
+  <p>Este canal é de demonstração.</p>
+</section>
+
+<section class="bloco duas-colunas">
+  <form class="formulario" method="post">
+    <h2 class="titulo">Envie uma mensagem</h2>
+    {% if enviado %}<p class="aviso" role="status">Demonstração: o formulário funcionou, mas nada foi salvo nem enviado.</p>{% endif %}
+    <label>Nome <input name="nome" required></label>
+    <label>E-mail <input type="email" name="email" required></label>
+    <label>Telefone <input type="tel" name="telefone" required></label>
+    <label>Mensagem <textarea name="mensagem" rows="5">{% if interesse %}Tenho interesse no {{ interesse }}.{% endif %}</textarea></label>
+    <button class="botao" type="submit">Enviar mensagem</button>
+  </form>
+  <div>
+    <h2 class="titulo">Informações</h2>
+    <dl class="infos">
+      <dt>E-mail</dt><dd>contato@ccar.example</dd>
+      <dt>Endereço</dt><dd>A definir (loja fictícia)</dd>
+      <dt>Horário</dt><dd>A definir</dd>
+    </dl>
+  </div>
+</section>
+{% endblock %}

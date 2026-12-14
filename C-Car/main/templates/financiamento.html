@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Financiamento | CCAR{% endblock %}
+{% block content %}
+<section class="pagina-topo">
+  <h1 class="titulo">Realize o sonho do seu carro</h1>
+  <p>Condições ilustrativas. Preencha o formulário para conhecer a proposta.</p>
+</section>
+
+<section class="bloco">
+  <ul class="grade">
+    <li><h2>Entrada flexível</h2><p>Escolha quanto dar de entrada.</p></li>
+    <li><h2>Resposta rápida</h2><p>Retorno da análise em poucos dias.</p></li>
+    <li><h2>Sem burocracia</h2><p>Processo simples, do pedido à entrega.</p></li>
+    <li><h2>Parcelas sob medida</h2><p>Prazo ajustado ao seu orçamento.</p></li>
+  </ul>
+</section>
+
+<section class="bloco duas-colunas">
+  <form class="formulario" method="post">
+    <h2 class="titulo">Solicite seu financiamento</h2>
+    {% if enviado %}<p class="aviso" role="status">Demonstração: o formulário funcionou, mas nada foi salvo nem enviado.</p>{% endif %}
+    <label>Nome completo <input name="nome" required></label>
+    <label>E-mail <input type="email" name="email" required></label>
+    <label>Telefone <input type="tel" name="telefone" required></label>
+    <label>Veículo de interesse
+      <select name="carro">{% for c in carros %}<option>{{ c.marca }} {{ c.nome }}</option>{% endfor %}</select>
+    </label>
+    <label>Mensagem <textarea name="mensagem" rows="4"></textarea></label>
+    <button class="botao" type="submit">Solicitar financiamento</button>
+  </form>
+  <div>
+    <h2 class="titulo">Como funciona</h2>
+    <ol class="passos">
+      <li><h3>Preencha o formulário</h3><p>Informe seus dados e o veículo.</p></li>
+      <li><h3>Análise de crédito</h3><p>A equipe avalia as opções.</p></li>
+      <li><h3>Proposta</h3><p>Você recebe as condições.</p></li>
+      <li><h3>Entrega</h3><p>Finaliza a compra e retira o carro.</p></li>
+    </ol>
+  </div>
+</section>
+{% endblock %}

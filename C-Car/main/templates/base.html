@@ -3,13 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0a0b0d">
+  <meta name="theme-color" content="#0a0a0a">
   <title>{% block title %}CCAR | Carros de luxo{% endblock %}</title>
   <meta name="description" content="{% block description %}CCAR, agência de carros de luxo: esportivos, sedãs e utilitários de alto desempenho com atendimento personalizado.{% endblock %}">
-  <link rel="preload" href="{{ url_for('static', filename='fonts/archivo-latin.woff2') }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ url_for('static', filename='fonts/playfair-latin.woff2') }}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/ccar.css') }}">
 </head>
 <body>
+  <div class="carregando" aria-hidden="true">
+    <span class="marca__nome">CCAR</span>
+    <span class="carregando__barra"></span>
+    <span class="carregando__frase">Carros de luxo</span>
+  </div>
   {% include 'partials/icons.html' %}
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
   {% include 'partials/header.html' %}
@@ -17,6 +22,14 @@
     {% block content %}{% endblock %}
   </main>
   {% include 'partials/footer.html' %}
+  <div class="flutuantes">
+    <a class="flutuante" href="{{ url_for('contato') }}" aria-label="Falar com um vendedor">
+      <svg class="icone" aria-hidden="true"><use href="#i-pessoa"/></svg>
+    </a>
+    <a class="flutuante flutuante--topo" href="#conteudo" aria-label="Voltar ao topo">
+      <svg class="icone" aria-hidden="true"><use href="#i-seta"/></svg>
+    </a>
+  </div>
   <script src="{{ url_for('static', filename='js/ccar.js') }}" defer></script>
 </body>
 </html>

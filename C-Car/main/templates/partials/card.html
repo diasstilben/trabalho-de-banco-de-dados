@@ -1,0 +1,13 @@
+<li class="carro">
+  <a class="carro__foto" href="{{ url_for('carro', slug=carro.slug) }}" tabindex="-1" aria-hidden="true">
+    <img src="{{ url_for('static', filename=carro.imagem) }}" alt="" width="1100" height="688" loading="lazy">
+  </a>
+  <div class="carro__info">
+    <h3 class="carro__nome">{{ carro.marca }} {{ carro.nome }}</h3>
+    <p class="preco">A partir de <strong>{{ carro.preco }}</strong></p>
+    <a class="link-seta" href="{{ url_for('carro', slug=carro.slug) }}" aria-label="Ver detalhes do {{ carro.marca }} {{ carro.nome }}">
+      Ver detalhes
+      <svg class="icone" aria-hidden="true"><use href="#i-seta"/></svg>
+    </a>
+  </div>
+</li>

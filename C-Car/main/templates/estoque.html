@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Estoque | CCAR{% endblock %}
+{% block content %}
+<section class="pagina-topo">
+  <h1 class="titulo">Veículos disponíveis</h1>
+  <p>Modelos e valores de demonstração.</p>
+</section>
+
+<form class="filtros" method="get">
+  <label>Buscar modelo <input type="search" name="busca" value="{{ request.args.get('busca','') }}"></label>
+  <label>Categoria
+    <select name="categoria">
+      <option value="">Todas</option>
+      {% for c in categorias %}<option {% if request.args.get('categoria') == c %}selected{% endif %}>{{ c }}</option>{% endfor %}
+    </select>
+  </label>
+  <label>Marca
+    <select name="marca">
+      <option value="">Todas</option>
+      {% for m in marcas %}<option {% if request.args.get('marca') == m %}selected{% endif %}>{{ m }}</option>{% endfor %}
+    </select>
+  </label>
+  <label>Preço mínimo <input type="number" name="minimo" min="0" step="50000" value="{{ request.args.get('minimo','') }}"></label>
+  <label>Preço máximo <input type="number" name="maximo" min="0" step="50000" value="{{ request.args.get('maximo','') }}"></label>
+  <button class="botao" type="submit">Filtrar</button>
+  <a class="botao botao--linha" href="{{ url_for('estoque') }}">Limpar</a>
+</form>
+
+<div class="bloco">
+  <p class="contagem">{{ carros|length }} veículo{{ '' if carros|length == 1 else 's' }}</p>
+  {% if carros %}
+  <ul class="carros">
+    {% for carro in carros %}{% include "partials/card.html" %}{% endfor %}
+  </ul>
+  {% else %}
+  <p class="vazio">Nenhum veículo com esses filtros. Limpe a busca para ver todos.</p>
+  {% endif %}
+</div>
+{% endblock %}
